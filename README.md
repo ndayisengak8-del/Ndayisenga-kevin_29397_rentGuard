@@ -1,215 +1,245 @@
- ## RentGuard Rwanda: Rental Billing and Rent Arrears Tracker
+# RENTGUARD RWANDA – PHASE IV
+## Database Implementation, Data Loading, Testing and Validation
 
 **Student Name:** Ndayisenga Kevin  
 **Student ID:** 29397  
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Instructor:** Eric Maniraguha  
-**Institution:** Adventist University of Central Africa (AUCA)  
-**Academic Year:** 2026–2027 
+**Group:** C  
+**Project Title:** RentGuard Rwanda – Rental Billing and Rent Arrears Tracker  
 
 
+## 1. PROJECT OVERVIEW
 
-## 1. Introduction
+RentGuard Rwanda is a rental billing and rent arrears tracking database project. Phase IV focuses on implementing the database structure, defining constraints, creating indexes and views, importing rental data, cleaning data, loading final tables, and validating the database.
 
-RentGuard Rwanda is a database project designed to help landlords manage rental properties and keep track of rent payments. The system will be developed using Oracle Database and PL/SQL.
+This folder contains the SQL scripts, project documentation, validation results, and screenshots showing the database implementation and testing process.
 
-The main purpose of the project is to make rental payment management easier and more organized. Instead of depending on notebooks or phone messages, landlords will be able to store rental information in one database and check payment records whenever needed.
 
-The system will also help landlords identify tenants who have not paid rent on time and calculate the amount of money that is still outstanding.
+## 2. PROJECT FOLDER STRUCTURE
 
-## 2. Problem Statement
+The project is organized as follows:
 
-Many small landlords in Kigali manage their rental properties using notebooks, paper records, or phone messages. Although this method may work when there are only a few tenants, it becomes difficult when the number of properties and tenants increases.
+RentGuard_Phase_IV/
+│
+├── README.md
+│
+├── sql/
+│   └── phase4/
+│       ├── 01_create_tables.sql
+│       ├── 02_constraints.sql
+│       ├── 03_indexes.sql
+│       ├── 04_referential_action_tests.sql
+│       ├── 05_create_views.sql
+│       ├── 06_create_staging.sql
+│       ├── 07_load_staging.sql
+│       ├── 08_clean_data.sql
+│       ├── 09_load_final_tables.sql
+│       └── 10_validate.sql
+│
+├── docs/
+│   └── phase4/
+│       ├── Phase4_Report.md
+│       └── Phase4_Validation_Results.md
+│
+└── screenshots/
+    ├── 01_tables.png
+    ├── 02_constraints.png
+    ├── 03_indexes.png
+    ├── 04_foreign_keys.png
+    ├── 05_referential_actions.png
+    ├── 06_views.png
+    ├── 07_staging_data.png
+    ├── 08_cleaning_results.png
+    ├── 09_final_table_validation.png
+    └── 10_reporting_and_audit.png
+```
 
-Landlords may forget to record payments, lose important information, or make mistakes when calculating unpaid rent. It can also be difficult to identify tenants who have made partial payments or whose rental agreements have expired.
+---
 
-Another challenge is managing vacant units and avoiding situations where the same unit is rented to more than one tenant during the same period.
+## 3. DESCRIPTION OF SQL FILES
 
-These problems show the need for a database system that can organize rental information, record payments, and help landlords monitor unpaid rent.
+| File | Description |
+|---|---|
+| 01_create_tables.sql | Contains database table creation statements. |
+| 02_constraints.sql | Defines and checks database integrity constraints. |
+| 03_indexes.sql | Contains index creation statements and index checks. |
+| 04_referential_action_tests.sql | Tests foreign-key delete actions such as CASCADE, SET NULL and NO ACTION. |
+| 05_create_views.sql | Creates reporting, summary and read-only views. |
+| 06_create_staging.sql | Creates the staging table for raw rental data. |
+| 07_load_staging.sql | Provides instructions and checks for importing the CSV dataset. |
+| 08_clean_data.sql | Cleans imported data and checks invalid or missing values. |
+| 09_load_final_tables.sql | Contains final data-loading steps and related instructions. |
+| 10_validate.sql | Performs database validation, row-count checks, relationship checks and reporting queries. |
 
-## 3. Project Objectives
+---
 
-### 3.1 Main Objective
+## 4. SCREENSHOTS AND EVIDENCE
 
-To develop an Oracle database system using PL/SQL that manages rental agreements, records rent payments, calculates outstanding balances, and identifies overdue payments automatically.
+All screenshots must be saved inside the **screenshots/** folder.
 
-### 3.2 Specific Objectives
+Screenshots are captured from Oracle SQL Developer after running the SQL statements and checking the results.
 
-1. Design a database to store information about landlords, properties, rental units, tenants, leases, invoices, and payments.
-2. Organize the database tables and relationships according to Third Normal Form (3NF).
-3. Use PL/SQL procedures and functions to calculate rent invoices, late fees, and tenant balances.
-4. Use database triggers to prevent overlapping leases and payments that exceed the amount due.
-5. Create audit records to keep track of important changes made to invoices and payments.
-6. Use cursors to process active leases and generate monthly rent invoices.
-7. Use Oracle DBMS_SCHEDULER to check overdue invoices and prepare monthly arrears reports.
+### Screenshot 1: Database Tables
 
-## 4. Proposed Solution
+**Filename:** `01_tables.png`
+![Database Tables](<Screenshot 2026-12-05 181912.png>)
 
-RentGuard Rwanda will provide an organized way to manage rental activities through an Oracle database.
 
-The system will store information about landlords, their properties, rental units, tenants, and rental agreements. When a tenant rents a unit, the system will keep the lease information and use it to manage monthly rent invoices.
+![Database Tables](<Screenshot 2026-12-05 182110.png>)
 
-When a tenant makes a payment, the payment will be recorded in the database. The system will calculate how much has been paid and how much remains unpaid.
+Evidence:
+- List of database tables.
+- Total number of tables.
+- Table names displayed in Oracle SQL Developer.
 
-For example, if a tenant is required to pay 200,000 RWF and pays 150,000 RWF, the remaining balance will be 50,000 RWF.
+### Screenshot 2: Database Constraints
 
-The system will also check overdue invoices and calculate late fees according to the rules defined in the database.
+**Filename:** `02_constraints.png`
 
-## 5. Data Source
+![Database Constraints](<Screenshot 2026-12-05 182255.png>)
 
-The main dataset selected for this project is the **House Rent Prediction Dataset**, available on Kaggle.
+![Total Constraints](<Screenshot 2026-12-05 182413.png>)
 
-**Dataset Name:** House Rent Prediction Dataset  
-**Author:** Sourav Banerjee  
-**Source:** Kaggle  
-**Link:** https://www.kaggle.com/datasets/iamsouravbanerjee/house-rent-prediction-dataset
 
-The dataset contains rental listing information such as:
+Evidence:
+- Primary key constraints.
+- Foreign key constraints.
+- Unique constraints.
+- Check constraints.
+- Constraint status showing ENABLED and VALIDATED where applicable.
 
-- City or location.
-- Size of the property.
-- Number of bedrooms.
-- Furnishing status.
-- Monthly rental price.
+### Screenshot 3: Database Indexes
 
-This information will help provide sample property and rental price data for the project.
+**Filename:** `03_indexes.png`
 
-However, the dataset contains rental listings from India and does not provide actual Kigali landlord, tenant, lease, or payment records. Therefore, additional fictional sample records will be created where necessary to test the complete database system.
+![Database Indexes](<Screenshot 2026-12-05 182616.png>)
 
-Any fictional records will be clearly identified as test data. They will not be presented as actual rental transactions from Rwanda.
+![Total Indexes](<Screenshot 2026-12-05 182841.png>)
 
-## 6. Planned Database Tables
+Evidence:
+- Index names.
+- Associated table names.
+- Index uniqueness.
+- Index status.
+- Tablespace information.
 
-The project will use the following ten main tables:
+### Screenshot 4: Foreign Key Relationships
 
-### 6.1 LANDLORD
+**Filename:** `04_foreign_keys.png`
 
-Stores information about landlords who own rental properties.
+![Foreign Key Relationships](<Screenshot 2026-12-05 183128.png>)
 
-### 6.2 PROPERTY
 
-Stores information about properties, including their names, locations, and ownership.
+Evidence:
+- Foreign key names.
+- Referenced parent tables.
+- Delete rules for relationships.
 
-### 6.3 UNIT
+### Screenshot 5: Referential Action Testing
 
-Stores details about individual rental units within a property, including unit number, size, and rental status.
+**Filename:** `05_referential_actions.png`
+![alt text](<Screenshot 2026-12-05 184011.png>)
 
-### 6.4 TENANT
+![referential_actions](<Screenshot 2026-12-05 184909.png>)
 
-Stores information about tenants who rent the available units.
+Evidence:
+- CASCADE delete demonstration.
+- SET NULL demonstration.
+- NO ACTION restriction demonstration.
+- SQL output showing the test results.
 
-### 6.5 LEASE
+### Screenshot 6: Database Views
 
-Stores rental agreements between tenants and landlords, including start dates, end dates, and monthly rent.
+**Filename:** `06_views.png`
 
-### 6.6 RENT_INVOICE
+![Database Views](<Screenshot 2026-12-05 184909-1.png>)
 
-Stores rent invoices generated for tenants and their payment due dates and amounts.
+Evidence:
+- Created view names.
+- Reporting view results.
+- Summary view results.
+- Read-only view results.
 
-### 6.7 PAYMENT
+### Screenshot 7: Staging Data Import
 
-Stores payments made by tenants, including payment dates and amounts.
+**Filename:** `07_staging_data.png`
 
-### 6.8 LATE_FEE_RULE
+![ Staging Data](<Screenshot 2026-12-05 185501.png>)
 
-Stores the rules used to calculate additional charges when rent is paid late.
+![staging_data](<Screenshot 2026-12-05 185732.png>)
 
-### 6.9 ARREARS_ALERT
+Evidence:
+- Staging table.
+- Imported rental dataset records.
+- Total number of imported records.
 
-Stores alerts about invoices that have not been fully paid by their due dates.
+### Screenshot 8: Data Cleaning
 
-### 6.10 AUDIT_LOG
 
-Records important database changes, especially changes involving rent invoices and payments.
+![Total Cleaning](<Screenshot 2026-12-05 190003.png>)
+![cleaning_results](<Screenshot 2026-12-05 190003-1.png>)
 
-## 7. Planned PL/SQL Features
+Evidence:
+- Cleaned data records.
+- Invalid numeric value checks.
+- Missing-value checks.
+- Data cleaning results.
 
-PL/SQL will be used to manage the main operations of the database and enforce the project's business rules.
+### Screenshot 9: Final Table Validation
 
-### 7.1 Procedures
+**Filename:** `09_final_table_validation.png`
 
-- `create_lease`: Creates a new rental agreement after checking the required information.
-- `record_payment`: Records a tenant's rent payment and updates the payment information.
+![Final Table Validation](<Screenshot 2026-12-05 191027.png>)
 
-### 7.2 Functions
+Evidence:
+- Final table row counts.
+- Property and unit records.
+- Foreign key relationship checks.
+- Orphan record checks.
 
-- `calc_late_fee`: Calculates the late payment charge based on the applicable rule.
-- `get_tenant_balance`: Calculates the remaining amount a tenant owes.
+### Screenshot 10: Reporting and Audit
 
-### 7.3 Cursor
+**Filename:** `10_reporting_and_audit.png`
+![Reporting and Audit](<Screenshot 2026-12-05 191550.png>)
 
-A cursor will process active rental agreements. It will help generate monthly rent invoices for tenants whose leases are active.
+Evidence:
+- SQL reporting query results.
+- Average rent calculations.
+- Grouping and subquery results.
+- Audit log records.
 
-### 7.4 Triggers
 
-Triggers will automatically enforce important rules in the database. They will prevent overlapping leases for the same unit and prevent payments that exceed the outstanding invoice amount.
+## 5. DATABASE TESTING AND VALIDATION
 
-Audit triggers will also record important changes to invoices and payments.
+The database is tested to check:
 
-### 7.5 Package
+- Whether the required tables exist.
+- Whether constraints are enabled and validated.
+- Whether indexes exist and are valid.
+- Whether foreign key relationships work correctly.
+- Whether referential actions behave as expected.
+- Whether the required views return results.
+- Whether the staging table contains imported records.
+- Whether data cleaning was successful.
+- Whether final tables contain the expected records.
+- Whether orphan records are present.
+- Whether reporting queries and audit records work correctly.
 
-A package named `rent_pkg` will organize related rental procedures, functions, and other PL/SQL operations in one place.
 
-### 7.6 Exception Handling
+## 6. FINAL DELIVERABLES
 
-Exception handling will manage errors such as:
+The Phase IV project contains:
 
-- Trying to rent a unit that is already occupied.
-- Entering an invalid payment amount.
-- Recording a payment for an unknown tenant.
-- Trying to record a payment that exceeds the amount due.
+1. Database table creation scripts.
+2. Database constraint definitions and checks.
+3. Index creation scripts.
+4. Referential action testing scripts.
+5. Database views.
+6. Staging table creation and data import instructions.
+7. Data cleaning scripts.
+8. Final table loading scripts.
+9. Database validation scripts.
+10. Phase IV report and validation report.
+11. Oracle SQL Developer screenshots showing implementation and testing evidence.
 
-### 7.7 DBMS_SCHEDULER
 
-Oracle DBMS_SCHEDULER will be used to run scheduled database tasks.
 
-A nightly task will check invoices that have passed their due dates, update their overdue status, calculate applicable late fees, and create alerts in the ARREARS_ALERT table.
-
-A monthly task will prepare a report showing unpaid rent and outstanding balances.
-
-## 8. Project Innovation – Smart Automation
-
-The main innovation of RentGuard Rwanda is **Smart Automation** using Oracle DBMS_SCHEDULER.
-
-Instead of requiring landlords to check every invoice manually, the system will perform some rental management activities automatically.
-
-The innovation will work in the following way:
-
-1. **Automatic overdue checking:** Every night, a scheduled database job will check invoices that have passed their payment due dates.
-2. **Automatic status updates:** Invoices that remain unpaid after their due dates will be marked as overdue.
-3. **Late fee calculation:** The system will calculate applicable late fees using the rules stored in the LATE_FEE_RULE table.
-4. **Automatic alerts:** The system will create records in the ARREARS_ALERT table to identify tenants with unpaid rent.
-5. **Monthly reporting:** A scheduled monthly task will prepare a report showing rent collected, unpaid invoices, and outstanding balances.
-
-**Innovation technology:** Oracle DBMS_SCHEDULER and PL/SQL.
-
-This feature will reduce manual work, make it easier to identify unpaid rent, and help landlords follow up on overdue payments. The business rules and calculations will remain inside the Oracle database.
-
-## 9. Expected Results
-
-After completing the project, RentGuard Rwanda is expected to:
-
-1. Provide an organized database for rental property information.
-2. Make it easier to record and retrieve tenant payment records.
-3. Calculate rent invoices and outstanding balances automatically.
-4. Identify tenants with overdue payments.
-5. Reduce mistakes caused by manual calculations.
-6. Prevent overlapping leases and invalid payments.
-7. Keep records of important database changes.
-8. Produce useful monthly rent and arrears reports.
-
-## 10. Project Limitations
-
-The selected Kaggle dataset contains rental listings from India rather than Rwanda. It also does not include actual tenant, lease, and payment histories.
-
-For this reason, fictional sample data will be needed to test some parts of the system.
-
-The first version of RentGuard Rwanda will focus mainly on Oracle Database and PL/SQL operations. Features such as online rent payments, SMS notifications, and a web interface may be considered for future development.
-
-
-
-## 11. References
-
-The research sources used for this project are recorded in:
-
-`docs/research/research_log.md`
