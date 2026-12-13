@@ -1,0 +1,20 @@
+-- Student: Ndayisenga Kevin
+-- Student ID: 29397
+-- Group: C
+-- Project: RentGuard Rwanda
+-- Phase VI | Purpose: Create the audit log table.
+-- Confirm this table does not already exist before running.
+
+CREATE TABLE AUDIT_LOG (
+    AUDIT_ID    NUMBER CONSTRAINT PK_AUDIT_LOG PRIMARY KEY,
+    DB_USERNAME VARCHAR2(100) NOT NULL,
+    ACTION_DATE TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+    TABLE_NAME  VARCHAR2(128) NOT NULL,
+    OPERATION   VARCHAR2(10) NOT NULL,
+    RESULT      VARCHAR2(10) NOT NULL,
+    MESSAGE     VARCHAR2(400),
+    CONSTRAINT CK_AUDIT_OPERATION
+        CHECK (OPERATION IN ('INSERT', 'UPDATE', 'DELETE')),
+    CONSTRAINT CK_AUDIT_RESULT
+        CHECK (RESULT IN ('ALLOWED', 'DENIED'))
+);
