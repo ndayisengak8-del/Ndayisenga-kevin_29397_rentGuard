@@ -1,0 +1,53 @@
+/*
+Student Name : Ndayisenga Kevin
+Student ID   : 29397
+Group        : C
+Project      : RentGuard Rwanda
+Course       : INSY 8311
+Phase        : VI
+Purpose      : Log allowed and denied DML attempts
+*/
+
+CREATE OR REPLACE PROCEDURE LOG_AUDIT_ATTEMPT (
+    P_TABLE_NAME IN VARCHAR2,
+    P_RECORD_ID IN NUMBER,
+    P_ACTION IN VARCHAR2,
+    P_RESULT IN VARCHAR2,
+    P_OLD_VALUE IN VARCHAR2 DEFAULT NULL,
+    P_NEW_VALUE IN VARCHAR2 DEFAULT NULL,
+    P_ERROR_MESSAGE IN VARCHAR2 DEFAULT NULL
+)
+IS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+BEGIN
+    INSERT INTO AUDIT_LOG (
+        TABLE_NAME,
+        RECORD_ID,
+        ACTION,
+        OLD_VALUE,
+        NEW_VALUE,
+        CHANGED_BY,
+        CHANGED_AT,
+        OPERATION_RESULT,
+        ERROR_MESSAGE
+    )
+    VALUES (
+        UPPER(P_TABLE_NAME),
+        NVL(P_RECORD_ID, 0),
+        UPPER(P_ACTION),
+        P_OLD_VALUE,
+        P_NEW_VALUE,
+        SYS_CONTEXT('USERENV', 'SESSION_USER'),
+        SYSTIMESTAMP,
+        UPPER(P_RESULT),
+        P_ERROR_MESSAGE
+    );
+
+    COMMIT;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END LOG_AUDIT_ATTEMPT;
+/

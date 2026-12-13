@@ -1,3 +1,9 @@
+-- Student: Ndayisenga Kevin
+-- Student ID: 29397
+-- Group: C
+-- Project: RentGuard Rwanda
+-- Phase V: PL/SQL Development
+
 -- ============================================================
 -- FUNCTION 4: FN_GET_PROPERTY_OCCUPANCY
 -- Calculates property occupancy percentage.

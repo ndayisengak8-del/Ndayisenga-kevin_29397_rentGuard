@@ -1,0 +1,29 @@
+/*
+Student Name : Ndayisenga Kevin
+Student ID   : 29397
+Group        : C
+Project      : RentGuard Rwanda
+Phase        : VII - Innovation (Smart Automation)
+Purpose      : Run the jobs on demand (for the live demo) and monitor them.
+*/
+SELECT SYS_CONTEXT('USERENV','CON_NAME') AS PDB_NAME, USER AS DB_USER FROM DUAL;
+
+-- 1. Jobs registered in the scheduler
+SELECT JOB_NAME, ENABLED, STATE, REPEAT_INTERVAL, NEXT_RUN_DATE
+  FROM USER_SCHEDULER_JOBS WHERE JOB_NAME LIKE 'RG_%';
+
+-- 2. Run the nightly job now (instead of waiting until 01:00)
+BEGIN DBMS_SCHEDULER.RUN_JOB('RG_NIGHTLY_ARREARS_JOB', use_current_session => TRUE); END;
+/
+
+-- 3. Result: run log, alerts, and scheduler history
+SELECT * FROM JOB_RUN_LOG ORDER BY RUN_ID DESC FETCH FIRST 5 ROWS ONLY;
+SELECT ALERT_ID, INVOICE_ID, LANDLORD_ID, CREATED_AT, MESSAGE
+  FROM ARREARS_ALERT ORDER BY ALERT_ID DESC FETCH FIRST 10 ROWS ONLY;
+SELECT JOB_NAME, STATUS, ACTUAL_START_DATE, RUN_DURATION
+  FROM USER_SCHEDULER_JOB_RUN_DETAILS WHERE JOB_NAME LIKE 'RG_%'
+ ORDER BY LOG_ID DESC FETCH FIRST 5 ROWS ONLY;
+
+-- 4. Monthly report on demand
+EXEC PR_MONTHLY_ARREARS_REPORT;
+SELECT * FROM ARREARS_MONTHLY_REPORT ORDER BY REPORT_MONTH DESC, LANDLORD_ID;

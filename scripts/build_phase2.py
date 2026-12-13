@@ -1,3 +1,4 @@
+# Student: Ndayisenga Kevin | ID: 29397 | Group: C | Project: RentGuard Rwanda | Phase II
 """
 RentGuard Rwanda - Phase II builder.
 Run from the project root:   py scripts/build_phase2.py

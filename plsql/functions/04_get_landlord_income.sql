@@ -1,3 +1,9 @@
+-- Student: Ndayisenga Kevin
+-- Student ID: 29397
+-- Group: C
+-- Project: RentGuard Rwanda
+-- Phase V: PL/SQL Development
+
 -- ============================================================
 -- FUNCTION 3: FN_GET_LANDLORD_INCOME
 -- Calculates actual payments received by a landlord.

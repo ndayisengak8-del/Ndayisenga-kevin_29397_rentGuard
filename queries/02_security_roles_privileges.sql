@@ -1,0 +1,71 @@
+```sql
+/*
+Student Name : Ndayisenga Kevin
+Student ID   : 29397
+Group        : C
+Project      : RentGuard Rwanda
+Course       : INSY 8311
+Purpose      : Check database roles and privileges
+*/
+
+-- 1. Check the current database user and PDB
+SELECT
+    USER AS DATABASE_USER,
+    SYS_CONTEXT('USERENV', 'CON_NAME') AS PDB_NAME
+FROM DUAL;
+
+-- 2. Check roles assigned to KEVIN_ADMIN
+SELECT
+    GRANTEE,
+    GRANTED_ROLE,
+    ADMIN_OPTION,
+    DEFAULT_ROLE
+FROM DBA_ROLE_PRIVS
+WHERE GRANTEE = 'KEVIN_ADMIN'
+ORDER BY GRANTED_ROLE;
+
+-- 3. Check system privileges assigned to KEVIN_ADMIN
+SELECT
+    GRANTEE,
+    PRIVILEGE,
+    ADMIN_OPTION
+FROM DBA_SYS_PRIVS
+WHERE GRANTEE = 'KEVIN_ADMIN'
+ORDER BY PRIVILEGE;
+
+-- 4. Check roles assigned to RENTGUARD_TEST
+SELECT
+    GRANTEE,
+    GRANTED_ROLE,
+    ADMIN_OPTION,
+    DEFAULT_ROLE
+FROM DBA_ROLE_PRIVS
+WHERE GRANTEE = 'RENTGUARD_TEST'
+ORDER BY GRANTED_ROLE;
+
+-- 5. Check system privileges assigned to RENTGUARD_TEST
+SELECT
+    GRANTEE,
+    PRIVILEGE,
+    ADMIN_OPTION
+FROM DBA_SYS_PRIVS
+WHERE GRANTEE = 'RENTGUARD_TEST'
+ORDER BY PRIVILEGE;
+
+-- 6. Check table privileges granted to RENTGUARD_TEST
+SELECT
+    GRANTEE,
+    OWNER,
+    TABLE_NAME,
+    PRIVILEGE,
+    GRANTABLE
+FROM DBA_TAB_PRIVS
+WHERE GRANTEE = 'RENTGUARD_TEST'
+  AND OWNER = 'KEVIN_ADMIN'
+ORDER BY TABLE_NAME, PRIVILEGE;
+
+-- 7. Check whether RENTGUARD_TEST can access LANDLORD
+-- Run this section after connecting as RENTGUARD_TEST.
+SELECT *
+FROM KEVIN_ADMIN.LANDLORD;
+```
